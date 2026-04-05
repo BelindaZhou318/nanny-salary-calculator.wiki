@@ -11,7 +11,6 @@ Welcome to the nanny-salary-calculator wiki!
 <li>显示文案：今天是你陪伴宝宝的第 X 天，每天自动更新</li>
 <li>金额精确到元，四舍五入</li>
 </ul>
-<hr>
 <h2>二、核心功能</h2>
 <h3>1. 育儿嫂信息管理</h3>
 
@@ -25,16 +24,64 @@ Welcome to the nanny-salary-calculator wiki!
 节假日 | 日期列表 | 法定节假日（只计算当天，不含周末调休）
 
 
-<blockquote>
-<p>注：节假日工资只计算<strong>法定节假日当天</strong>，不计算周末调休或调休补班日</p>
-</blockquote>
+<p>功能说明：</p>
+<ul>
+<li>可新增/编辑育儿嫂信息</li>
+<li>首页默认显示“当前育儿嫂”</li>
+</ul>
 <hr>
-<h2>七、技术实现建议</h2>
+<h3>2. 工资结算</h3>
+<p><strong>输入方式：</strong></p>
+<ul>
+<li>起止日期选择器（用户可手动选择）</li>
+<li>快捷选项：
+<ul>
+<li>当月当前（本月1号 → 今天）</li>
+<li>当月全部（本月1号 → 当月最后一天）</li>
+</ul>
+</li>
+</ul>
+<p><strong>计算逻辑：</strong></p>
 <ol>
-<li><strong>前端</strong>：Vibe Coding生成 H5 页面</li>
-<li><strong>数据库</strong>：Vibe Coding 云数据库 或 Airtable</li>
-<li><strong>工资计算</strong>：公式字段绑定自动计算</li>
-<li><strong>导出 PDF/Excel</strong>：Vibe Coding 内置组件</li>
-<li><strong>页面访问</strong>：无需登录，直接扫码访问</li>
+<li>实际工作天数 = 结束日期 − 起始日期 + 1</li>
+<li>当月天数 = 当月最后一天 − 当月1号 + 1</li>
+<li>基础工资：</li>
 </ol>
-<!-- notionvc: 6c38803c-e115-4eef-9d70-2651419ffed2 -->
+<pre><code>基础工资 = 月薪 / 26 × 实际工作天数 + (当月天数 − 30) × (月薪 / 26)
+</code></pre>
+<ol>
+<li>节假日双薪：</li>
+</ol>
+<pre><code>节假日双薪 = 日薪 × 2 × 节假日天数
+</code></pre>
+<blockquote>
+<p><strong>注意：节假日天数</strong>只计算<strong>法定节假日当天</strong>，不包含周末调休或调休补班日。</p>
+<p>例如：2026‑04‑04 至 2026‑04‑06，工资只计算 4月5日当天双薪</p>
+</blockquote>
+<ol>
+<li>总工资：</li>
+</ol>
+<pre><code>总工资 = 基础工资 + 节假日双薪
+</code></pre>
+<ol>
+<li>金额精确到元，四舍五入</li>
+</ol>
+<hr>
+<h3>3. 工资明细查看</h3>
+<ul>
+<li>显示工作天数、基础工资、节假日工资、总工资</li>
+<li>可生成工资条 PDF/Excel</li>
+<li>顶部显示提示语：</li>
+</ul>
+<pre><code>“今天是你陪伴宝宝的第 X 天 💪”
+</code></pre>
+<ul>
+<li>X = 今天日期 − 服务开始日期 + 1</li>
+</ul>
+<hr>
+<h3>4. 简单权限控制（MVP）</h3>
+<ul>
+<li>雇主端：提交结算 &amp; 查看工资记录</li>
+<li>育儿嫂端：查看工资明细</li>
+</ul>
+<!-- notionvc: e3fd303c-ca4c-4b0d-a351-d2757c01ade8 -->
